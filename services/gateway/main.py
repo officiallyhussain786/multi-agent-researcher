@@ -31,7 +31,7 @@ from reportlab.lib.units import cm
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 from reportlab.lib import colors
 
-app = FastAPI(title="Multi-Agent Research Assistant")
+app = FastAPI(title="Aria Autonomous Research Agent")
 
 app.add_middleware(
     CORSMiddleware,
@@ -356,7 +356,7 @@ def download_pdf(session_id: str, client_id: str = "default"):
 
 @app.get("/")
 def root():
-    return {"service": "Multi-Agent Research Assistant", "docs": "/docs"}
+    return {"service": "Aria Autonomous Research Agent", "docs": "/docs"}
 
 @app.get("/health")
 def health():

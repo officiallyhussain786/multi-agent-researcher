@@ -1,5 +1,5 @@
 ---
-title: Multi Agent Researcher
+title: Aria
 emoji: 🚀
 colorFrom: green
 colorTo: blue
@@ -8,7 +8,7 @@ app_port: 7860
 pinned: false
 ---
 
-# Multi-Agent Research Assistant
+# Aria | Autonomous Research Intelligence Agent
 
 Give it any topic → it autonomously researches, fact-checks, and delivers a structured report.
 
