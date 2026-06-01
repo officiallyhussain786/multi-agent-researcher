@@ -1,3 +1,13 @@
+---
+title: Multi Agent Researcher
+emoji: 🚀
+colorFrom: green
+colorTo: blue
+sdk: docker
+app_port: 7860
+pinned: false
+---
+
 # Multi-Agent Research Assistant
 
 Give it any topic → it autonomously researches, fact-checks, and delivers a structured report.
