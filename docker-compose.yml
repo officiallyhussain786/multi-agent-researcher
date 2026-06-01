@@ -1,0 +1,72 @@
+services:
+
+  # --- The front door. User talks to this only ---
+  gateway:
+    build: ./services/gateway
+    ports:
+      - "8000:8000"
+    env_file: .env
+    depends_on:
+      - orchestrator
+      - redis
+
+  # --- The brain. Runs the LangGraph workflow ---
+  orchestrator:
+    build: ./services/orchestrator
+    ports:
+      - "8001:8001"
+    env_file: .env
+    depends_on:
+      - researcher
+      - analyst
+      - writer
+      - critic
+      - redis
+
+  # --- Searches the web for raw information ---
+  researcher:
+    build: ./services/researcher
+    ports:
+      - "8002:8002"
+    env_file: .env
+    depends_on:
+      - mcp-server
+
+  # --- Cross-checks and verifies the research ---
+  analyst:
+    build: ./services/analyst
+    ports:
+      - "8003:8003"
+    env_file: .env
+
+  # --- Turns verified facts into a clean report ---
+  writer:
+    build: ./services/writer
+    ports:
+      - "8004:8004"
+    env_file: .env
+
+  # --- Scores the report quality, triggers retry if bad ---
+  critic:
+    build: ./services/critic
+    ports:
+      - "8005:8005"
+    env_file: .env
+
+  # --- Provides tools: ArXiv search + Wikipedia lookup ---
+  mcp-server:
+    build: ./services/mcp-server
+    ports:
+      - "8006:8006"
+
+  # --- Persistent session storage + SSE pub/sub ---
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6389:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+volumes:
+  redis_data:
