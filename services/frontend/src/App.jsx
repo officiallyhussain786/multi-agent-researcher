@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 import { Search, Download, Clock, ChevronRight, Zap, Shield, PenTool, Star, Moon, Sun } from 'lucide-react'
 
-const API = '/api'
+const API = import.meta.env.VITE_API_URL || '/api'
 
 // Generate a persistent client_id for this browser — no login needed
 function getClientId() {
