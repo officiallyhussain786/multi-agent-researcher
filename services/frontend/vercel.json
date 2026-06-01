@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://hussain4214-multi-agent-researcher.hf.space/:path*"
+    }
+  ]
+}
