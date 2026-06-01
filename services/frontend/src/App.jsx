@@ -285,7 +285,7 @@ export default function App() {
           <button
             onClick={runResearch}
             disabled={loading || !topic.trim()}
-            className="px-7 py-3 rounded-xl font-display text-xs font-bold tracking-widest transition-all disabled:opacity-30"
+            className="px-4 py-3 sm:px-7 sm:py-3 rounded-xl font-display text-xs font-bold tracking-widest transition-all disabled:opacity-30"
             style={{
               background: loading ? 'var(--surface)' : 'var(--primary)',
               color: loading ? 'var(--primary)' : 'var(--bg)',
@@ -307,13 +307,26 @@ export default function App() {
 
         {/* History sidebar */}
         {showHistory && (
-          <aside className="w-72 border-r flex flex-col flex-shrink-0 fade-up"
-                 style={{ borderColor: 'var(--border)', background: 'var(--bg2)' }}>
-            <div className="px-4 py-3 border-b" style={{ borderColor: 'var(--border2)' }}>
-              <h2 className="font-display text-xs tracking-widest" style={{ color: 'var(--muted)' }}>
-                HISTORY
-              </h2>
-            </div>
+          <>
+            {/* Backdrop for mobile */}
+            <div 
+              className="fixed inset-0 bg-black/60 z-30 md:hidden"
+              onClick={() => setShowHistory(false)}
+            />
+            <aside className="fixed md:relative inset-y-0 left-0 z-40 w-72 h-full border-r flex flex-col flex-shrink-0 fade-up shadow-2xl md:shadow-none"
+                   style={{ borderColor: 'var(--border)', background: 'var(--bg2)' }}>
+              <div className="px-4 py-3 border-b flex items-center justify-between" style={{ borderColor: 'var(--border2)' }}>
+                <h2 className="font-display text-xs tracking-widest" style={{ color: 'var(--muted)' }}>
+                  HISTORY
+                </h2>
+                <button 
+                  className="md:hidden text-xs font-mono"
+                  style={{ color: 'var(--muted)' }}
+                  onClick={() => setShowHistory(false)}
+                >
+                  [CLOSE]
+                </button>
+              </div>
             <div className="flex-1 overflow-y-auto p-3 flex flex-col gap-2">
               {history.length === 0
                 ? <p className="text-xs text-center mt-10 font-mono" style={{ color: 'var(--muted2)' }}>
@@ -325,7 +338,8 @@ export default function App() {
               }
             </div>
           </aside>
-        )}
+        </>
+      )}
 
         {/* Empty state */}
         {!result && !loading && (
@@ -339,7 +353,7 @@ export default function App() {
                 Multi-agent · Live web · Fact-checked · Quality scored
               </p>
             </div>
-            <div className="grid grid-cols-2 gap-3 max-w-lg w-full">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg w-full px-4 sm:px-0">
               {SUGGESTIONS.map(s => (
                 <button key={s} onClick={() => setTopic(s)}
                   className="p-4 rounded-xl border text-left text-xs transition-all"
@@ -383,10 +397,10 @@ export default function App() {
 
         {/* Result */}
         {result && (
-          <div className="flex-1 flex overflow-hidden fade-up">
+          <div className="flex-1 flex flex-col md:flex-row overflow-y-auto md:overflow-hidden fade-up">
 
             {/* ── Report ── */}
-            <div className="flex-1 overflow-y-auto p-8">
+            <div className="flex-1 md:overflow-y-auto p-4 md:p-8">
               <div className="max-w-3xl mx-auto">
                 <div className="flex items-center gap-2 mb-6">
                   <span className="font-display text-xs px-2.5 py-1 rounded-full"
@@ -467,7 +481,7 @@ export default function App() {
             </div>
 
             {/* ── Confidence Panel ── */}
-            <aside className="w-72 flex-shrink-0 border-l overflow-y-auto p-4 flex flex-col gap-3"
+            <aside className="w-full md:w-72 flex-shrink-0 border-t md:border-t-0 md:border-l md:overflow-y-auto p-4 flex flex-col gap-3"
                    style={{ borderColor: 'var(--border)', background: 'var(--bg2)' }}>
 
               {/* Score */}
