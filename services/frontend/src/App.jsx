@@ -308,19 +308,19 @@ export default function App() {
         {/* History sidebar */}
         {showHistory && (
           <>
-            {/* Backdrop for mobile */}
+            {/* Backdrop for all screens */}
             <div 
-              className="fixed inset-0 bg-black/60 z-30 md:hidden"
+              className="fixed inset-0 bg-black/60 z-30"
               onClick={() => setShowHistory(false)}
             />
-            <aside className="fixed md:relative inset-y-0 left-0 z-40 w-72 h-full border-r flex flex-col flex-shrink-0 fade-up shadow-2xl md:shadow-none"
+            <aside className="fixed inset-y-0 left-0 z-40 w-72 h-full border-r flex flex-col flex-shrink-0 fade-up shadow-2xl"
                    style={{ borderColor: 'var(--border)', background: 'var(--bg2)' }}>
               <div className="px-4 py-3 border-b flex items-center justify-between" style={{ borderColor: 'var(--border2)' }}>
                 <h2 className="font-display text-xs tracking-widest" style={{ color: 'var(--muted)' }}>
                   HISTORY
                 </h2>
                 <button 
-                  className="md:hidden text-xs font-mono"
+                  className="text-xs font-mono transition-colors hover:text-white"
                   style={{ color: 'var(--muted)' }}
                   onClick={() => setShowHistory(false)}
                 >
